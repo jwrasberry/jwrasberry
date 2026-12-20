@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toldi Holiday Thank-You</title>
+<meta name="description" content="A holiday thank-you from Jay & Charlotte Rasberry at Toldi Enterprises.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: #fff7ea;
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(180deg, #1d1440 0%, #4a2358 45%, #a03d3a 78%, #d96b43 100%);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 28px 16px 40px; text-align: center;
+  }
+  h1 { font-style: italic; font-weight: 500; font-size: clamp(22px, 4vw, 34px); margin: 0 0 20px; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+  .player {
+    position: relative; width: min(880px, 100%); aspect-ratio: 16/9;
+    border-radius: 14px; overflow: hidden; background: #000;
+    box-shadow: 0 18px 50px rgba(0,0,0,.5);
+  }
+  .player video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px;
+    background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.05) 45%, rgba(0,0,0,.35));
+    cursor: pointer; border: 0; width: 100%; color: inherit; font: inherit;
+  }
+  .greeting { text-shadow: 0 2px 10px rgba(0,0,0,.75); padding: 0 16px; }
+  .greeting .name { font-size: clamp(30px, 6vw, 54px); font-weight: 700; line-height: 1.1; }
+  .greeting .company { font-size: clamp(17px, 3.4vw, 28px); font-weight: 700; margin-top: 4px; }
+  .play {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff3cf, #f2c66d);
+    display: grid; place-items: center;
+    box-shadow: 0 0 0 10px rgba(255,220,150,.18), 0 10px 30px rgba(0,0,0,.45);
+  }
+  .play::before {
+    content: ""; margin-left: 6px;
+    border-left: 26px solid #7a2d1d;
+    border-top: 16px solid transparent; border-bottom: 16px solid transparent;
+  }
+  .tap { background: rgba(20,10,40,.62); padding: 7px 16px; border-radius: 999px; font-size: 16px; font-weight: 700; }
+  .message { max-width: 680px; font-size: clamp(17px, 2.6vw, 21px); line-height: 1.55; margin: 28px 0 8px; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+  .signoff { margin-top: 18px; }
+  .signoff .names { font-style: italic; font-size: clamp(26px, 4.5vw, 38px); }
+  .signoff .company { letter-spacing: .35em; font-size: 13px; margin-top: 6px; text-transform: uppercase; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <h1>Thank you for a wonderful year</h1>
+
+  <div class="player">
+    <video id="video" src="video.mp4" poster="poster.jpg" preload="metadata" playsinline></video>
+    <button class="overlay" id="overlay" type="button" aria-label="Play the Toldi holiday thank-you video with sound">
+      <span class="greeting" id="greeting"></span>
+      <span class="play" aria-hidden="true"></span>
+      <span class="tap">Tap to play &middot; sound on</span>
+    </button>
+  </div>
+
+  <p class="message">From all of us at Toldi Enterprises, thank you for supporting us this year.
+  We truly appreciate our vendors, clients, and partners who help us get the job done.
+  Wishing you and your families a merry Christmas, happy holidays, and a safe and prosperous new year.</p>
+
+  <div class="signoff">
+    <div class="names">Jay &amp; Charlotte</div>
+    <div class="company">Toldi Enterprises</div>
+  </div>
+
+<script>
+  (function () {
+    function clean(value, max) {
+      return (value || "").replace(/[<>&"']/g, "").trim().slice(0, max);
+    }
+    var params = new URLSearchParams(window.location.search);
+    var name = clean(params.get("name"), 40);
+    var company = clean(params.get("company"), 70);
+    var greeting = document.getElementById("greeting");
+    if (name) {
+      var nameEl = document.createElement("div");
+      nameEl.className = "name";
+      nameEl.textContent = "For " + name;
+      greeting.appendChild(nameEl);
+      if (company) {
+        var companyEl = document.createElement("div");
+        companyEl.className = "company";
+        companyEl.textContent = "and the team at " + company;
+        greeting.appendChild(companyEl);
+      }
+    } else {
+      var generic = document.createElement("div");
+      generic.className = "name";
+      generic.textContent = "Happy Holidays";
+      greeting.appendChild(generic);
+    }
+
+    var video = document.getElementById("video");
+    var overlay = document.getElementById("overlay");
+    overlay.addEventListener("click", function () {
+      overlay.classList.add("hidden");
+      video.controls = true;
+      video.muted = false;
+      var played = video.play();
+      if (played && played.catch) { played.catch(function () {}); }
+      if (window.innerWidth < 760 && video.requestFullscreen) {
+        video.requestFullscreen().catch(function () {});
+      }
+    });
+    video.addEventListener("ended", function () {
+      video.controls = false;
+      overlay.classList.remove("hidden");
+    });
+  })();
+</script>
+</body>
+</html>
